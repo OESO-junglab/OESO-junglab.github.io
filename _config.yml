@@ -4,7 +4,7 @@ url: "https://oeso-junglab.github.io"
 baseurl: ""
 lang: en
 logo: /assets/img/logo_mark_white.png
-naver_verification: ""   # paste the code from Naver Search Advisor here
+naver_verification: "ec2dea4c26e7c6500c95ee6249487fa98d342989"   # paste the code from Naver Search Advisor here
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
