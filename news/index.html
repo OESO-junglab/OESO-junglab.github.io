@@ -1,0 +1,22 @@
+---
+layout: default
+nav: news
+title: News
+lang: ko
+description: OESO Lab 연구실 소식 — 논문, 수상, 학회, 교류.
+---
+<section class="rv" id="news" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 9.4vw, 96px) clamp(18px, 5vw, 32px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid #111317; padding-bottom: 20px">
+<h1 style="margin: 0; font-size: clamp(32px, 6vw, 44px); font-weight: 600; letter-spacing: -0.02em">News</h1>
+<span style="font-size: 15px; color: #5E6570">{{ site.news | size }} posts · newest first</span>
+</div>
+<div data-paginate="10" data-anchor="news" style="font-family: 'Noto Sans KR', sans-serif">
+{% assign items = site.news | sort: "date" | reverse %}{% for n in items %}
+<a class="row pg-item" href="{{ n.url | relative_url }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 20px 12px; border-bottom: 1px solid #E4E6EA">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #5E6570; width: 104px">{{ n.date | date: "%Y.%m.%d" }}</span>
+<span style="font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF0F3; color: #2B3038; width: 44px; text-align: center">{{ n.tag }}</span>
+<span style="flex: 1 1 420px; min-width: 0; font-size: 16px; font-weight: 500; color: #111317">{{ n.title }}</span>
+</a>
+{% endfor %}
+</div>
+</section>

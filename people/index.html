@@ -1,0 +1,42 @@
+---
+layout: default
+nav: people
+title: People
+description: Prof. Yujin Jung and members of OESO Lab, Yeungnam University.
+---
+<section id="people" style="background: #F6F7F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 9.4vw, 96px) clamp(18px, 5vw, 32px); display: flex; flex-direction: column; gap: 56px">
+<h2 style="margin: 0; font-size: clamp(32px, 6vw, 44px); font-weight: 600; letter-spacing: -0.02em">People</h2>
+<div class="rv profcard" style="display: flex; flex-wrap: wrap; gap: 40px; background: #FFFFFF; border: 1px solid #E4E6EA; border-radius: 24px; padding: clamp(20px, 4vw, 40px)">
+<img src="{{ "/assets/img/prof.jpg" | relative_url }}" alt="Prof. Yujin Jung" class="profimg" style="width: 240px; height: 320px; border-radius: 50%; object-fit: cover; flex: 0 0 auto">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5E6570">Principal Investigator</span>
+<span style="font-size: 32px; font-weight: 600; letter-spacing: -0.01em">Yujin Jung, Ph.D.</span>
+<span style="font-size: 16px; color: #3A3F47">Professor, School of Chemical Engineering, Yeungnam University</span>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 15px; color: #3A3F47">
+<span>yj_jung@yu.ac.kr</span><span>+82-53-810-2517</span><span>Room 407, Chemical Engineering Building</span>
+</div>
+</div>
+<div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; border-top: 1px solid #EEF0F3; padding-top: 32px; font-size: 14px; line-height: 1.6; color: #3A3F47">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #111317">Education</span>
+<span><b>Ph.D.</b> Materials Science <span style="font-family: Helvetica, Arial, 'Noto Sans KR', sans-serif; font-weight: inherit">&amp;</span> Engineering, Korea University (2021)</span><span><b>M.S.</b> Chemical Engineering, Yeungnam University (2014)</span><span><b>B.S.</b> Chemical Engineering, Yeungnam University (2012)</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #111317">Experience</span>
+<span>2023–2024 · Visiting Scholar, National University of Singapore</span><span>2022–2023 · Visiting Scholar, Fraunhofer ISE, Germany</span><span>2021–2024 · Research Professor, Korea University</span><span>2014–2017 · Engineer, Woongjin Energy</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #111317">Honors <span style="font-family: Helvetica, Arial, 'Noto Sans KR', sans-serif; font-weight: inherit">&amp;</span> Awards</span>
+<span>BK21 Outstanding Achievement Award (2021)</span><span>Best Poster Award (2020)</span><span>Best Presentation Award (2019)</span><span>Best Presentation Award (2018)</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 40px">
+{% for g in site.data.members %}<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5E6570; border-bottom: 1px solid #E4E6EA; padding-bottom: 10px">{{ g.group }}</span>
+<div class="pgrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px">
+{% for m in g.members %}<div class="card rv" style="display: flex; flex-direction: column; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E4E6EA; border-radius: 20px; padding: 24px 16px; text-align: center">
+<img src="{{ m.photo | relative_url }}" alt="{{ m.name }}" class="mimg" style="width: 168px; height: 224px; border-radius: 50%; object-fit: cover" loading="lazy">
+<span style="font-size: 17px; font-weight: 600">{{ m.name }}</span>
+<span style="font-size: 13px; color: #5E6570">{{ m.role }}</span>
+</div>{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+</section>

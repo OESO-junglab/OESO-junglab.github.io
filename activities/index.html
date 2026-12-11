@@ -1,0 +1,39 @@
+---
+layout: default
+nav: acts
+title: Activities
+description: Conferences, celebrations and life in OESO Lab.
+---
+<section style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 9.4vw, 96px) clamp(18px, 5vw, 32px) clamp(56px, 10.9vw, 112px); display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(32px, 6vw, 44px); font-weight: 600; letter-spacing: -0.02em">Activities</h1>
+<span style="font-size: 15px; color: #5E6570">Conferences, celebrations and life in the lab</span>
+</div>
+{% assign years = site.data.activities | group_by: "year" | sort: "name" | reverse %}
+<div role="tablist" aria-label="Years" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: -32px">
+{% for y in years %}<button type="button" class="tab ytab" role="tab" data-year="{{ y.name }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ y.name }} <span style="font-weight: 500; opacity: 0.7">· {{ y.items | size }}</span></button>
+{% endfor %}</div>
+{% for y in years %}
+<div class="year" data-year="{{ y.name }}" style="display: flex; flex-direction: column; gap: 32px"{% unless forloop.first %} hidden{% endunless %}>
+<div style="border-top: 3px solid #111317; border-bottom: 3px solid #111317; padding: 14px 4px">
+<span style="font-size: clamp(30px, 6vw, 40px); font-weight: 700; letter-spacing: -0.02em">{{ y.name }}</span>
+</div>
+<div class="agrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 24px">
+{% for it in y.items %}
+<article class="carousel" style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div class="actph" style="position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: #EEF0F3">
+{% if it.photos.size > 0 %}{% for ph in it.photos %}<img src="{{ ph | relative_url }}" alt="{{ it.title }} — photo {{ forloop.index }}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"{% unless forloop.first %} hidden{% endunless %}>{% endfor %}
+{% else %}<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5E6570">Photos coming soon</div>{% endif %}
+{% if it.photos.size > 1 %}
+<button type="button" class="actarr prev" aria-label="Previous photo" style="height: 40px; width: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #111317; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.18); position: absolute; top: 50%; transform: translateY(-50%); left: 12px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="actarr next" aria-label="Next photo" style="height: 40px; width: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #111317; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.18); position: absolute; top: 50%; transform: translateY(-50%); right: 12px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+{% endif %}
+</div>
+<div class="dots" aria-hidden="true">{% if it.photos.size > 1 %}{% for ph in it.photos %}<span class="dot{% if forloop.first %} on{% endif %}"></span>{% endfor %}{% endif %}</div>
+<h3 style="margin: 0; text-align: center; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; color: #111317">{{ it.title }}</h3>
+</article>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</section>

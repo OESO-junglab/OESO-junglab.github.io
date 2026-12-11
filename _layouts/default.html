@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<meta name="naver-site-verification" content="{{ site.naver_verification }}">
+<link rel="icon" href="{{ "/assets/img/logo_mark_white.png" | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="{{ "/assets/css/site.css" | relative_url }}">
+</head>
+<body>
+<div style="font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; color: #111317; background: #FFFFFF; min-height: 100vh">
+<div class="prog" aria-hidden="true"></div>
+<header id="top" style="background: #0B0D10; color: #F5F6F8; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<span style="position: absolute; left: 8%; top: 22%; width: 10px; height: 10px; border-radius: 50%; background: #4C8DF6; box-shadow: 0 0 24px #4C8DF6; animation: qd 6s ease-in-out infinite alternate"></span>
+<span style="position: absolute; left: 22%; top: 78%; width: 18px; height: 18px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 32px #E5484D; animation: qd 9s ease-in-out infinite alternate-reverse"></span>
+<span style="position: absolute; left: 38%; top: 14%; width: 6px; height: 6px; border-radius: 50%; background: #5BB98B; box-shadow: 0 0 18px #5BB98B; animation: qd 5s ease-in-out infinite alternate"></span>
+<span style="position: absolute; left: 47%; top: 88%; width: 12px; height: 12px; border-radius: 50%; background: #F2B33D; box-shadow: 0 0 26px #F2B33D; animation: qd 7s ease-in-out infinite alternate-reverse"></span>
+<span style="position: absolute; left: 58%; top: 30%; width: 14px; height: 14px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 28px #E5484D; animation: qd 8s ease-in-out infinite alternate"></span>
+<span style="position: absolute; left: 66%; top: 70%; width: 7px; height: 7px; border-radius: 50%; background: #4C8DF6; box-shadow: 0 0 18px #4C8DF6; animation: qd 6.5s ease-in-out infinite alternate-reverse"></span>
+<span style="position: absolute; left: 76%; top: 12%; width: 9px; height: 9px; border-radius: 50%; background: #F2B33D; box-shadow: 0 0 22px #F2B33D; animation: qd 7.5s ease-in-out infinite alternate"></span>
+<span style="position: absolute; left: 86%; top: 52%; width: 20px; height: 20px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 36px #E5484D; animation: qd 10s ease-in-out infinite alternate"></span>
+<span style="position: absolute; left: 93%; top: 84%; width: 8px; height: 8px; border-radius: 50%; background: #5BB98B; box-shadow: 0 0 20px #5BB98B; animation: qd 5.5s ease-in-out infinite alternate-reverse"></span>
+<span style="position: absolute; left: 4%; top: 58%; width: 13px; height: 13px; border-radius: 50%; background: #F2B33D; box-shadow: 0 0 26px #F2B33D; animation: qd 8.5s ease-in-out infinite alternate"></span>
+</div>
+<nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 20px clamp(18px, 5vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="{{ "/" | relative_url }}" aria-label="OESO Lab, Jung's Group — home" style="display: flex; align-items: center; gap: 14px">
+<img src="{{ "/assets/img/logo_mark_white.png" | relative_url }}" alt="" style="width: 40px; height: 40px; display: block">
+<span style="font-weight: 700; font-size: 22px; letter-spacing: 0.06em; color: #F5F6F8">OESO</span>
+<span aria-hidden="true" style="width: 1px; height: 22px; background: #3A3F47"></span>
+<span style="font-weight: 500; font-size: 18px; color: #C4C9D1">Jung’s Group</span>
+</a>
+<div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; font-weight: 500; color: #B9BEC7">
+<a href="{{ "/research/" | relative_url }}"{% if page.nav == "research" %} aria-current="page"{% endif %} style="color: #B9BEC7; padding: 6px 0; border-bottom: 2px solid transparent">Research</a><a href="{{ "/people/" | relative_url }}"{% if page.nav == "people" %} aria-current="page"{% endif %} style="color: #B9BEC7; padding: 6px 0; border-bottom: 2px solid transparent">People</a><a href="{{ "/publications/" | relative_url }}"{% if page.nav == "pubs" %} aria-current="page"{% endif %} style="color: #B9BEC7; padding: 6px 0; border-bottom: 2px solid transparent">Publications</a><a href="{{ "/news/" | relative_url }}"{% if page.nav == "news" %} aria-current="page"{% endif %} style="color: #B9BEC7; padding: 6px 0; border-bottom: 2px solid transparent">News</a><a href="{{ "/activities/" | relative_url }}"{% if page.nav == "acts" %} aria-current="page"{% endif %} style="color: #B9BEC7; padding: 6px 0; border-bottom: 2px solid transparent">Activities</a><a href="#contact" style="color: #B9BEC7; padding: 6px 0; border-bottom: 2px solid transparent">Contact</a>
+</div>
+</nav>
+{% if page.hero %}{% include hero.html %}{% endif %}
+</header>
+<main>
+{{ content }}
+</main>
+<footer id="contact" style="background: #0B0D10; color: #C4C9D1; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: -24px; display: flex; pointer-events: none">
+<img src="{{ "/assets/img/contact-lab.jpg" | relative_url }}" alt="" style="flex: 2 1 0; min-width: 0; height: 100%; object-fit: cover; filter: blur(2px); opacity: 0.85">
+<img src="{{ "/assets/img/contact-office.jpg" | relative_url }}" alt="" style="flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; filter: blur(2px); opacity: 0.85">
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,16,0.55) 0%, rgba(11,13,16,0.3) 45%, rgba(11,13,16,0.7) 100%); pointer-events: none"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(24px, 4.7vw, 48px) clamp(18px, 5vw, 32px) 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #F5F6F8; text-shadow: 0 2px 16px rgba(0,0,0,0.6)">Change the world with<br><span style="color: #C6F36B">Nobel-winning quantum dots.</span></h2>
+<p style="margin: 0; font-size: clamp(15px, 1.3vw, 18px); font-weight: 600; line-height: 1.4; color: #E4E7EC; text-shadow: 0 2px 12px rgba(0,0,0,0.6)">Build your edge in the semiconductor era.</p>
+</div>
+<div class="cbox" style="display: flex; flex-direction: column; gap: 4px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.5; color: #F5F6F8; background: rgba(11,13,16,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 20px; transform-origin: 100% 50%">
+<span style="color: #8A919C; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase">Contact</span>
+<span>#403, #409 Chemical Engineering Building</span>
+<span>Yeungnam University, 280 Daehak-ro, Gyeongsan-si, Gyeongsangbuk-do</span>
+<span>junglab2024@gmail.com</span>
+<span>+82-53-810-2517</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #23272E; padding-top: 14px; font-size: 13px; color: #8A919C">
+<span>© 2026 OESO Lab, Yeungnam University</span>
+<span>Optoelectronics <span style="font-family: Helvetica, Arial, 'Noto Sans KR', sans-serif; font-weight: inherit">&amp;</span> Energy Systems Optimization Lab</span>
+</div>
+</div>
+</footer>
+</div>
+<script src="{{ "/assets/js/site.js" | relative_url }}"></script>
+</body>
+</html>

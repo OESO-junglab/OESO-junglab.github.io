@@ -1,0 +1,68 @@
+media:
+  input: assets/img
+  output: /assets/img
+content:
+  - name: news
+    label: News
+    type: collection
+    path: _news
+    filename: "{year}-{month}-{day}.md"
+    view:
+      fields: [title, date, tag]
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: tag
+        label: Tag
+        type: select
+        options: { values: [논문, 수상, 학회, 교류, 연구, 소식] }
+      - { name: image, label: Photo (optional), type: image }
+      - { name: link_publications, label: Show "View in Publications" button, type: boolean }
+      - { name: show_presentations, label: List conference talks from the same date, type: boolean }
+      - { name: body, label: Body, type: rich-text }
+  - name: activities
+    label: Activities
+    type: file
+    path: _data/activities.yml
+    list: true
+    fields:
+      - { name: year, label: Year, type: number, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: photos, label: Photos (first one is the cover), type: image, list: true }
+  - name: members
+    label: People
+    type: file
+    path: _data/members.yml
+    list: true
+    fields:
+      - { name: group, label: Group (e.g. Master Candidate), type: string }
+      - name: members
+        label: Members
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role / period, type: string }
+          - { name: photo, label: Photo (3:4 portrait), type: image }
+  - name: journals
+    label: Journal articles
+    type: file
+    path: _data/journals.yml
+    list: true
+    fields:
+      - { name: year, label: Year, type: number }
+      - { name: title, label: Title, type: string }
+      - { name: authors, label: Authors (use <b>Name</b> for lab members), type: string }
+      - { name: venue, label: Journal / volume, type: string }
+  - name: conferences
+    label: Conference presentations
+    type: file
+    path: _data/conferences.yml
+    list: true
+    fields:
+      - { name: date, label: Date (YYYY.MM.DD), type: string }
+      - { name: title, label: Title, type: string }
+      - { name: meta, label: Authors · Conference, type: string }
+      - { name: award, label: Award (optional), type: string }

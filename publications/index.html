@@ -1,0 +1,41 @@
+---
+layout: default
+nav: pubs
+title: Publications
+description: Journal articles, patents and conference presentations of OESO Lab.
+---
+<section class="rv" id="publications" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 9.4vw, 96px) clamp(18px, 5vw, 32px) 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid #111317; padding-bottom: 20px">
+<h2 style="margin: 0; font-size: clamp(32px, 6vw, 44px); font-weight: 600; letter-spacing: -0.02em">Publications</h2>
+<span style="font-size: 15px; color: #5E6570">{{ site.data.journals | size }} journal · {{ site.data.conferences | size }} conference presentations</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 56px 0 16px; border-bottom: 1px solid #E4E6EA">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600">Journal Articles</h3>
+</div>
+{% assign js = site.data.journals | sort: "year" | reverse %}{% for j in js %}<article style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 28px 12px; border-bottom: 1px solid #E4E6EA">
+<span style="font-size: 15px; font-weight: 600; color: #C98A12; width: 72px">{{ j.year }}</span>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 20px; font-weight: 600; line-height: 1.35">{{ j.title }}</span>
+<span style="font-size: 15px; color: #3A3F47">{{ j.authors }}</span>
+<span style="font-size: 15px; color: #5E6570">{{ j.venue }}</span>
+</div>
+</article>{% endfor %}
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 56px 0 16px; border-bottom: 1px solid #E4E6EA">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600">Patents</h3>
+</div>
+<div style="padding: 28px 12px; border-bottom: 1px solid #E4E6EA; font-size: 16px; color: #5E6570">To be uploaded</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 56px 0 16px; border-bottom: 1px solid #E4E6EA">
+<h3 id="conferences" style="margin: 0; font-size: 24px; font-weight: 600; scroll-margin-top: 24px">Conference Presentations</h3>
+<span style="font-size: 14px; color: #5E6570">{{ site.data.conferences | size }} presentations · newest first</span>
+</div>
+<div data-paginate="10" data-anchor="conferences" style="font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif">
+{% for c in site.data.conferences %}<div class="pg-item" style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 18px 12px; border-bottom: 1px solid #EEF0F3">
+<span style="font-size: 14px; color: #5E6570; width: 96px">{{ c.date }}</span>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.4">{{ c.title }}</span>
+<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #5E6570">{{ c.meta }}</span>
+{% if c.award and c.award != "" %}<span style="align-self: flex-start; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #FDF3DC; color: #8A5A00">{{ c.award }}</span>{% endif %}
+</div>
+</div>{% endfor %}
+</div>
+</section>

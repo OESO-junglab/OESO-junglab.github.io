@@ -1,0 +1,18 @@
+title: "OESO Lab · Jung's Group"
+description: "Optoelectronics & Energy Systems Optimization Lab — Prof. Yujin Jung, School of Chemical Engineering, Yeungnam University. 영남대학교 화학공학부 정유진 교수 연구실."
+url: "https://oeso-junglab.github.io"
+baseurl: ""
+lang: en
+logo: /assets/img/logo_mark_white.png
+naver_verification: ""   # paste the code from Naver Search Advisor here
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+collections:
+  news:
+    output: true
+    permalink: /news/:name/
+defaults:
+  - scope: { path: "", type: news }
+    values: { layout: news }
+exclude: [README.md, .pages.yml]

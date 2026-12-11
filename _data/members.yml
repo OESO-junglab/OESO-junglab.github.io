@@ -1,0 +1,29 @@
+- group: Postdoctoral Researcher
+  members:
+  - name: Dr. Jongwon Ko
+    role: Post Doc. · 2024–2025
+    photo: /assets/img/ko.jpg
+- group: Master Candidate
+  members:
+  - name: Junhyeon Kim
+    role: Student · 2025–now
+    photo: /assets/img/jkim.jpg
+  - name: Jiseong Hong
+    role: Student · 2025–now
+    photo: /assets/img/hong.jpg
+  - name: Sewon Lee
+    role: Student · 2026–now
+    photo: /assets/img/lee.jpg
+- group: Undergraduate
+  members:
+  - name: Suhyeon Kang
+    role: Student · 2026.08–now
+    photo: /assets/img/kang.jpg
+  - name: Hyein Kim
+    role: Student · 2026.08–now
+    photo: /assets/img/hkim.jpg
+- group: Visiting Researcher
+  members:
+  - name: Kyeongwon Ryeom
+    role: Korea University · 2025.01–now
+    photo: /assets/img/ryeom.jpg

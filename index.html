@@ -1,0 +1,63 @@
+---
+layout: default
+hero: true
+nav: home
+title: OESO Lab · Jung’s Group
+description: Optoelectronics & Energy Systems Optimization Lab (Prof. Yujin Jung),
+  School of Chemical Engineering, Yeungnam University. PbS colloidal quantum dots,
+  SWIR photodetectors, process simulation and photovoltaics. 영남대학교 화학공학부 정유진 교수 연구실.
+---
+<section class="rv" id="research" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 10.9vw, 112px) clamp(18px, 5vw, 32px) clamp(48px, 9.4vw, 96px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
+<h2 style="margin: 0; font-size: clamp(32px, 6vw, 44px); font-weight: 600; letter-spacing: -0.02em">Research</h2>
+<p style="margin: 0; font-size: 15px; color: #5E6570">Three directions, one goal: better devices from better processes.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<article class="card" style="border: 1px solid #E4E6EA; border-radius: 20px; padding: 32px; overflow: hidden; display: flex; flex-direction: column; gap: 20px">
+<img src="{{ "/assets/img/semi.jpg" | relative_url }}" alt="Silicon wafer close-up" style="display: block; margin: -32px -32px 4px; width: calc(100% + 64px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 0 0">
+<span style="font-size: 13px; font-weight: 600; color: #E5484D">01</span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600">Semiconductor</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #3A3F47">
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">Next-generation semiconductors</li>
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">Conventional semiconductors</li>
+</ul>
+<a href="{{ "/research/#semiconductor" | relative_url }}" style="margin-top: auto; font-weight: 600; font-size: 15px">Explore →</a>
+</article>
+<article class="card" style="border: 1px solid #E4E6EA; border-radius: 20px; padding: 32px; overflow: hidden; display: flex; flex-direction: column; gap: 20px">
+<img src="{{ "/assets/img/proc.jpg" | relative_url }}" alt="Chemical process plant with distillation columns" style="display: block; margin: -32px -32px 4px; width: calc(100% + 64px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 0 0">
+<span style="font-size: 13px; font-weight: 600; color: #C98A12">02</span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600">Process Simulation</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #3A3F47">
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">Crystal growth simulation</li>
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">CFD simulation</li>
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">Chemical process simulation</li>
+</ul>
+<a href="{{ "/research/#process" | relative_url }}" style="margin-top: auto; font-weight: 600; font-size: 15px">Explore →</a>
+</article>
+<article class="card" style="border: 1px solid #E4E6EA; border-radius: 20px; padding: 32px; overflow: hidden; display: flex; flex-direction: column; gap: 20px">
+<img src="{{ "/assets/img/energy.jpg" | relative_url }}" alt="Solar panels on a grass field" style="display: block; margin: -32px -32px 4px; width: calc(100% + 64px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 0 0">
+<span style="font-size: 13px; font-weight: 600; color: #2F8A5E">03</span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600">Energy</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #3A3F47">
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">Agro PV</li>
+<li style="border-top: 1px solid #EEF0F3; padding-top: 10px">PV module recycling</li>
+</ul>
+<a href="{{ "/research/#energy" | relative_url }}" style="margin-top: auto; font-weight: 600; font-size: 15px">Explore →</a>
+</article>
+</div>
+</section>
+<section class="rv" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid #111317; padding-bottom: 20px">
+<h2 style="margin: 0; font-size: clamp(32px, 6vw, 44px); font-weight: 600; letter-spacing: -0.02em">Latest</h2>
+<a href="{{ "/news/" | relative_url }}" style="font-weight: 600; font-size: 15px">All news →</a>
+</div>
+<div style="font-family: 'Noto Sans KR', sans-serif">
+{% assign items = site.news | sort: "date" | reverse %}{% for n in items limit: 3 %}
+<a class="row" href="{{ n.url | relative_url }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 20px 12px; border-bottom: 1px solid #E4E6EA">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #5E6570; width: 104px">{{ n.date | date: "%Y.%m.%d" }}</span>
+<span style="font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF0F3; color: #2B3038; width: 44px; text-align: center">{{ n.tag }}</span>
+<span style="flex: 1 1 420px; min-width: 0; font-size: 16px; font-weight: 500; color: #111317">{{ n.title }}</span>
+</a>
+{% endfor %}
+</div>
+</section>
